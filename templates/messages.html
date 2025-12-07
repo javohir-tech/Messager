@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="text-center">
+    Habarlar
+</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">Ism</th>
+            <th scope="col">Familya</th>
+            <th scope="col">Telefon raqam</th>
+            <th scope="col">email</th>
+            <th scope="col">Yuborilgan xabar</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for xabar in xabarlar %}
+        <tr>
+            <th scope="row">{{xabar.id}}</th>
+            <td>{{xabar.first_name}}</td>
+            <td>{{xabar.last_name}}</td>
+            <td>{{xabar.tel_numer}}</td>
+            <td>
+                <a href="mailto:{{xabar.email_address}}">
+                    {{xabar.email_address}}
+                </a>
+            </td>
+            <td style="max-width: 300px; word-wrap: break-word;">{{xabar.message}}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock content %}
