@@ -1,9 +1,11 @@
 {% extends "base.html" %}
-
+{% load crispy_forms_tags %}
 {% block content %}
 <form method="post">
     {% csrf_token %}
-    {{form.as_p}}
-    <button type="submit" class="btn btn-primary">Jo'natish</button>
+    {{form | crispy}}
+    <div class="text-end">
+        <button type="submit" class="btn btn-primary mt-2">Jo'natish</button>
+    </div>
 </form>
 {% endblock content %}
